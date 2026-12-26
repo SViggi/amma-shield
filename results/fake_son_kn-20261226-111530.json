@@ -1,0 +1,41 @@
+{
+  "audio": "fake_son_kn.m4a",
+  "model": "saaras:v4",
+  "mode": "codemix",
+  "hints": true,
+  "transcript": "ಅಮ್ಮ ನಾನು ಮಾತಾಡ್ತಿರೋದು ನನ್ನ phone ಹಾಳಾಗಿದೆ ಇದು friend number urgent-ಆಗಿ ₹50,000 ಬೇಕು ಈಗಲೇ ಕಳಿಸು ಅಪ್ಪನಿಗೆ ಹೇಳಬೇಡ.",
+  "language": "kn-IN",
+  "language_probability": 1.0,
+  "seconds": 2.64,
+  "request_id": "20261226_8ec634fb-9b22-4f10-8864-965c9e29542d",
+  "heard_at": "2026-12-26T18:15:30+00:00",
+  "check": {
+    "matched": 8,
+    "script_words": 19,
+    "missing": [
+      "ಅಮ್ಮಾ",
+      "ಫೋನ್",
+      "ಫ್ರೆಂಡ್",
+      "ನಂಬರ್",
+      "ಅರ್ಜೆಂಟ್",
+      "ಐವತ್ತು",
+      "ಸಾವಿರ",
+      "ರೂಪಾಯಿ",
+      "ಕಳಿಸಿ",
+      "ಅಪ್ಪಂಗೆ",
+      "ಹೇಳಬೇಡಿ"
+    ],
+    "extra": [
+      "ಅಮ್ಮ",
+      "phone",
+      "friend",
+      "number",
+      "urgent",
+      "50",
+      "000",
+      "ಕಳಿಸು",
+      "ಅಪ್ಪನಿಗೆ",
+      "ಹೇಳಬೇಡ"
+    ]
+  }
+}
