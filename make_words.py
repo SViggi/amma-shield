@@ -1,8 +1,8 @@
 """Screen words for the 12 languages Bulbul cannot speak yet.   python make_words.py
 
 Sarvam-Translate turns plain English phrases into each language, once, into web/words_machine.json.
-Nobody has checked them, so the page always shows the English underneath. As a guard, the two phrases that
-matter most ("send no money", "give no money") are translated back, and must still say no.
+Nobody has checked them, so the page always shows the English underneath. As a guard, the phrases that
+matter most ("send no money", "do not say the word") are translated back, and must still say no.
 """
 import json
 import re
@@ -21,23 +21,28 @@ PLAIN = {  # short, literal sentences, because idioms like "red flags" do not tr
     "lead_stop": "Do not send money. Do not tell the OTP.", "lead_call": "Do not give money. Do not give the OTP.",
     "lead_none": "If someone asks for money or an OTP, phone Sai first.", "remote": "Control of the phone", "account": "Bank account",
     "authority": "Name of the police", "money": "Money", "hurry": "Hurry", "secrecy": "Secret", "new_number": "New phone number",
-    "number": "Phone number of Sai", "save": "Save",
+    "number": "Phone number of Sai", "save": "Save", "ask_word": "Ask for the secret family word.",
+    "word_q": "Ask them: What is the secret word of our family?", "word_dont": "Do not say the secret word yourself.", "show_word": "Show the word.",
+    "word_wrong": "The word is wrong, or they do not say it.", "word_right": "They said the correct word.", "word_ok": "The word was correct.",
+    "word_set": "Choose a secret word for the family.", "tell_sai": "Inform Sai.", "message": "Message for Sai", "send": "Send it to Sai.",
+    "wait": "Wait for ten minutes. Do not give money now.", "change": "Change",
 }
-MUST_SAY_NO = ("lead_stop", "lead_call")
+MUST_SAY_NO = ("lead_stop", "lead_call", "word_dont", "wait")
 
 
-def make(lang):
-    keys, lines = list(PLAIN), []
-    said, _ = translate("\n".join(PLAIN.values()), "en-IN", lang)
+def make(lang, keys):
+    said, _, _ = translate("\n".join(PLAIN[k] for k in keys), "en-IN", lang)
     lines = [x.strip() for x in said.splitlines() if x.strip()]
     if len(lines) != len(keys):  # the lines got mixed up, so ask one by one
         lines = [translate(PLAIN[k], "en-IN", lang)[0] for k in keys]
     out = dict(zip(keys, lines))
     for key in MUST_SAY_NO:
-        back, _ = translate(out[key], lang, "en-IN")
+        if key not in out:
+            continue
+        back, _, _ = translate(out[key], lang, "en-IN")
         if len(re.findall(r"\b(?:not|don'?t|no|never|avoid)\b", back.replace("’", "'"), re.I)) < 1:
             print(f"  {key} came back as: {back!r}. Keeping the English one.")
-            del out[key]
+            out[key] = ""  # the page shows English for an empty phrase
     return out
 
 
@@ -47,11 +52,12 @@ def main():
     path, failed = WEB / "words_machine.json", 0
     done = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     for lang in MACHINE:
-        if lang in done:
+        missing = [k for k in PLAIN if k not in done.get(lang, {})]
+        if not missing:
             print(f"{LANGUAGES[lang][1]}: already made")
             continue
         try:
-            done[lang] = make(lang)
+            done[lang] = {**done.get(lang, {}), **make(lang, missing)}
         except CannotTranslate as e:
             failed += 1
             print(f"{LANGUAGES[lang][1]}: COULD NOT TRANSLATE. {e}")

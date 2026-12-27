@@ -7,13 +7,16 @@ This step only listens. It does not judge the message and never says it is safe.
 Exit code: 0 heard, 2 could not hear (call family before acting on the message).
 """
 import argparse
+import array
 import difflib
+import io
 import json
 import os
 import re
 import sys
 import time
 import unicodedata
+import wave
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -79,6 +82,38 @@ def hear(audio, key, hints=True, terms=KEYTERMS):
             "language": out.language_code, "language_probability": out.language_probability,
             "seconds": round(time.monotonic() - start, 2), "request_id": out.request_id,
             "heard_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+
+def cut(data, most=28):
+    """Saaras takes 30 seconds at a time, so a longer WAV is cut at the quietest moment near the end of each part.
+    Returns a list of WAV files. Nothing is dropped: the parts joined together are the whole recording."""
+    try:
+        with wave.open(io.BytesIO(data)) as w:
+            channels, width, rate, total = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
+            sound = w.readframes(total)
+    except (wave.Error, EOFError):
+        return [data]  # not a plain WAV, so let Saaras judge it
+    frame = channels * width
+    total = len(sound) // frame
+    if total <= (most + 1) * rate:
+        return [data]
+    samples = array.array("h", sound[:total * frame]) if width == 2 and sys.byteorder == "little" else None
+    step, cuts, at = max(1, rate // 10), [0], 0  # tenths of a second
+    while total - at > most * rate:
+        end = at + most * rate
+        if samples:
+            spots = range(end - 8 * rate, end - step, step)
+            end = min(spots, key=lambda s: sum(abs(v) for v in samples[s * channels:(s + step) * channels:4])) + step // 2
+        cuts.append(end)
+        at = end
+    parts = []
+    for a, b in zip(cuts, cuts[1:] + [total]):
+        out = io.BytesIO()
+        with wave.open(out, "wb") as w:
+            w.setnchannels(channels), w.setsampwidth(width), w.setframerate(rate)
+            w.writeframes(sound[a * frame:b * frame])
+        parts.append(out.getvalue())
+    return parts
 
 
 def words(text):

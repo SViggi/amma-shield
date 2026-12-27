@@ -46,7 +46,7 @@ def language_of(text, heard=None, chosen=None):
 
 
 def translate(text, source, target):
-    """Returns (translation, product name). Mayura for everyday speech in 11 languages, Sarvam-Translate for the rest."""
+    """Returns (translation, product name, language it came from). Mayura for everyday speech in 11 languages, Sarvam-Translate for the rest."""
     everyday = source in SPOKEN + ["auto"] and target in SPOKEN and len(text) <= 1000
     if not everyday and source == "auto":
         source = "hi-IN"  # only Mayura can detect the language by itself
@@ -55,4 +55,5 @@ def translate(text, source, target):
     said = unicodedata.normalize("NFC", out.translated_text or "").strip()
     if not said:
         raise CannotTranslate("Sarvam sent back an empty translation.")
-    return said, "Mayura" if everyday else "Sarvam-Translate"
+    found = tidy(out.source_language_code) if source == "auto" else source
+    return said, "Mayura" if everyday else "Sarvam-Translate", found if found in LANGUAGES else "hi-IN"

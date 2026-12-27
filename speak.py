@@ -20,8 +20,9 @@ VOICES = {
     "ml-IN": "sreejith_ml_customer", "bn-IN": "roopa_bn_conversational", "mr-IN": "ishita_mr_conversational", "gu-IN": "pooja_gu_conversational",
     "pa-IN": "anand_pa_conversation", "od-IN": "ipsita_or_customer", "en-IN": "aparna_en_companion",
 }
+NAMES = ("stop", "call", "fail", "none", "ask", "word")  # ask: how to use the family word. word: it was right, still call
 FALLBACK = "hi-IN"  # Bulbul has no voice for the other 12 languages, and the screen says so
-LINES = {(lang, name): said["v_" + name] for lang, said in words().items() if lang in SPOKEN for name in ("stop", "call", "fail", "none")}
+LINES = {(lang, name): said["v_" + name] for lang, said in words().items() if lang in SPOKEN for name in NAMES}
 lock = threading.Lock()
 
 

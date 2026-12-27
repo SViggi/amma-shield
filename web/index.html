@@ -32,7 +32,6 @@ button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align
 #chips li{background:var(--ink);color:#fff;border-radius:6px;padding:4px 12px;font-size:19px;font-weight:700}
 #verdict{font-size:38px;line-height:1.35;font-variation-settings:'wdth' 88,'wght' 800;text-wrap:balance}
 [data-level=stop] #call{background:var(--red)}[data-level=call] #call{background:var(--amber);color:var(--ink)}[data-level=none] #call{background:var(--green)}
-#how{margin:18px 0 0;font-size:16px;line-height:1.4}
 #bars{display:flex;align-items:center;gap:5px;height:90px;margin-top:40px}
 #bars i{flex:1;background:var(--ink);border-radius:3px;height:12%}
 textarea,input{width:100%;font:inherit;font-size:22px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;padding:12px 14px;margin-top:18px}
@@ -47,10 +46,21 @@ textarea{height:240px;resize:none}
 #list p{grid-column:1/-1;margin:0;padding:18px 24px 12px;font-size:17px;line-height:1.4}
 .also{margin-top:22px;border-top:3px solid var(--ink);padding-top:12px}.also h2{font-size:19px;line-height:1.35;font-weight:700;margin:0}.also p{margin:4px 0 0;font-size:22px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
 .also mark{background:none;color:var(--red);text-decoration:underline 4px var(--red);text-underline-offset:6px}
-#sample{background:none;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:12px 16px;font-size:22px;font-weight:700}
+#wrong{background:var(--red)}#right{background:var(--ink)}
+.back{width:52px;height:52px;margin:-10px 0 8px -12px;background:none;color:var(--ink);display:grid;place-items:center}[dir=rtl] .back svg{transform:scaleX(-1)}
+.wait{display:flex;align-items:center;gap:14px;background:var(--amber);color:var(--ink);border-radius:10px;padding:10px 16px;font-size:19px;line-height:1.35;font-weight:700}
+.wait b{flex:none;font-size:30px;font-variant-numeric:tabular-nums;font-variation-settings:'wght' 800}.wait .en{font-size:15px}
+#home .wait{margin:16px 0 0}#result .wait{margin-top:18px}
+.plain{width:auto;background:none;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:10px 16px;font-size:20px;line-height:1.35;font-weight:700}
+#dont{margin:18px 0;font-size:25px;line-height:1.4;font-weight:700;color:var(--red)}#secret{font-size:40px;line-height:1.3;font-weight:800;margin:14px 0 0;overflow-wrap:anywhere}
+#note{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:4px 16px 16px 16px;padding:14px 16px;margin:14px 0;font-size:17px;line-height:1.5;font-weight:500}
+#toNumber{flex:none}#to{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:19px;font-weight:700}
+#log{margin:18px 0 0;padding:12px 0 0;border-top:3px solid var(--ink);list-style:none;font-size:15px;line-height:1.45}#log li{display:flex;gap:10px;padding:2px 0}#log time{flex:none;font-variant-numeric:tabular-nums;font-weight:700}
+#again{margin:22px 0 4px;width:100%}
+#sample{background:none;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:10px 16px;font-size:20px;line-height:1.3;font-weight:700}
 #hearIt{position:absolute;inset-inline-end:20px;top:18px;width:64px;height:64px;border-radius:50%;background:var(--ink);padding:0;display:grid;place-items:center;z-index:1}#hearIt.on{background:var(--red)}
 #result .top{padding-top:28px}#verdict{padding-inline-end:76px}[data-level=stop] #stamp{margin-inline-start:4px}[dir=rtl] .en{text-align:right}
-@media (max-height:720px){.big{font-size:42px}.act.main{min-height:190px}.act b{font-size:42px}#said{font-size:23px}#stamp{font-size:56px;margin-bottom:16px}#verdict{font-size:32px}#result .act.main{min-height:0;padding:16px 28px}#result .act b{font-size:38px}.act .lead{font-size:20px}.act.small{min-height:66px;padding-block:10px}}
+@media (max-height:720px){.big{font-size:42px}.act.main{min-height:190px}.act b{font-size:42px}#said{font-size:23px}#stamp{font-size:56px;margin-bottom:16px}#verdict{font-size:32px}#result .act.main{min-height:0;padding:16px 28px}#result .act b{font-size:38px}.act .lead{font-size:20px}.act.small{min-height:62px;padding-block:8px}.two .act.small{font-size:18px;padding-inline:18px}#home .act.main{min-height:140px;padding-block:14px}#lang{margin-bottom:6px;padding-top:0}.wait{font-size:17px;padding-block:8px}.wait b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -61,13 +71,14 @@ textarea{height:240px;resize:none}
 </section>
 
 <section id="home" hidden style="display:contents">
-  <div class="top" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><div><button id="lang"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.500"><circle cx="13" cy="13" r="11"/><path d="M2 13h22M13 2c7 7 7 15 0 22M13 2c-7 7-7 15 0 22"/></svg><span id="langName"></span></button><h1 class="big" data-t="ask"></h1></div>
+  <div class="top" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><div><button id="lang"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.500"><circle cx="13" cy="13" r="11"/><path d="M2 13h22M13 2c7 7 7 15 0 22M13 2c-7 7-7 15 0 22"/></svg><span id="langName"></span></button><h1 class="big" data-t="ask"></h1><div class="wait" hidden><b dir="ltr"></b><span data-t="wait"></span></div></div>
   <button id="sample" data-t="example"></button></div>
   <button class="act main" id="listen"><b data-t="listen"></b></button>
   <div class="two" style="background:var(--ink)">
     <label class="act small" tabindex="0" id="pickLabel"><span data-t="file"></span><input type="file" id="pick" accept="audio/*,.m4a,.ogg,.opus" hidden></label>
     <button class="act small" id="type" data-t="paste"></button>
   </div>
+  <button class="act small" id="wordHome" data-t="ask_word" style="border-top:2px solid var(--paper)"></button>
 </section>
 
 <section id="recording" hidden style="display:contents">
@@ -76,7 +87,7 @@ textarea{height:240px;resize:none}
 </section>
 
 <section id="typing" hidden style="display:contents">
-  <div class="top"><label class="big" for="text" style="font-size:36px" data-t="paste_here"></label><textarea id="text" maxlength="2000" dir="auto"></textarea></div>
+  <div class="top"><button class="back" aria-label="Back"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 8 15l10 10"/></svg></button><label class="big" for="text" style="font-size:36px" data-t="paste_here"></label><textarea id="text" maxlength="2000" dir="auto"></textarea></div>
   <button class="act main" id="checkText" style="min-height:170px"><b data-t="check"></b></button>
 </section>
 
@@ -93,15 +104,36 @@ textarea{height:240px;resize:none}
     <div id="head"></div>
     <p id="said" dir="auto"></p>
     <div class="also" id="mine" hidden><h2 id="mineHead"></h2><p id="mineSaid" dir="auto"></p></div>
-    <div class="also" id="eng" lang="en" dir="ltr" hidden><h2>In English</h2><p id="engSaid"></p></div>
-    <p id="how" lang="en" dir="ltr"></p>
+    <div class="also" id="eng" lang="en" dir="ltr" hidden><h2>In English, by machine. It can make mistakes.</h2><p id="engSaid"></p></div>
+    <div class="wait" hidden><b dir="ltr"></b><span data-t="wait"></span></div>
+    <ol id="log" lang="en" dir="ltr"></ol>
+    <button class="plain" id="again" data-t="again"></button>
   </div>
   <a class="act main" id="call" href="#"><span class="lead" id="lead" dir="auto"></span><b id="callSai"></b><span class="en" id="callEn" lang="en" dir="ltr"></span></a>
-  <button class="act small" id="again" data-t="again"></button>
+  <div class="two" style="background:var(--ink)"><button class="act small" id="wordResult" data-t="ask_word" data-bare></button><button class="act small" id="tell" data-t="tell_sai"></button></div>
+</section>
+
+<section id="codeword" hidden style="display:contents">
+  <div class="top"><button class="back" aria-label="Back"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 8 15l10 10"/></svg></button><h1 class="big" style="font-size:40px" data-t="word_q"></h1><p id="dont" data-t="word_dont"></p>
+    <button class="plain" id="showWord" data-t="show_word"></button><p id="secret" dir="auto" hidden></p></div>
+  <button class="act" id="wrong"><b style="font-size:34px" data-t="word_wrong"></b></button>
+  <button class="act small" id="right" data-t="word_right"></button>
+</section>
+
+<section id="setword" hidden style="display:contents">
+  <div class="top"><button class="back" aria-label="Back"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 8 15l10 10"/></svg></button><label class="big" for="wordIn" style="font-size:36px" data-t="word_set"></label><input id="wordIn" type="text" maxlength="60" autocomplete="off" autocapitalize="off" dir="auto"></div>
+  <button class="act" id="saveWord"><b style="font-size:40px" data-t="save"></b></button>
+  <button class="act small" id="wordCall" data-t="call_sai" style="background:var(--red)"></button>
+</section>
+
+<section id="alert" hidden style="display:contents">
+  <div class="top"><button class="back" aria-label="Back"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 8 15l10 10"/></svg></button><h1 class="big" style="font-size:36px" data-t="message"></h1><p id="note" dir="auto"></p><div id="to"><span dir="ltr" id="toNumber"></span><button class="plain" id="change" data-t="change"></button></div></div>
+  <a class="act" id="send" target="_blank" rel="noopener" style="background:#17663A"><b style="font-size:40px" data-t="send"></b></a>
+  <a class="act small" id="sms" lang="en" dir="ltr">SMS<span class="en">Send it as a text message instead</span></a>
 </section>
 
 <section id="setup" hidden style="display:contents">
-  <div class="top"><label class="big" for="phone" style="font-size:36px" data-t="number"></label><input id="phone" type="tel" autocomplete="off" placeholder="+91"></div>
+  <div class="top"><button class="back" aria-label="Back"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5 8 15l10 10"/></svg></button><label class="big" for="phone" style="font-size:36px" data-t="number"></label><input id="phone" type="tel" autocomplete="off" placeholder="+91 …"></div>
   <button class="act main" id="savePhone" style="min-height:170px"><b data-t="save"></b></button>
 </section>
 </main>
@@ -110,17 +142,25 @@ textarea{height:240px;resize:none}
 {
 const $ = (id) => document.getElementById(id);
 const DATA = /*DATA*/null, WORDS = DATA.words, EN = WORDS['en-IN'];
-const SCREENS = ['pickLang', 'home', 'recording', 'typing', 'checking', 'result', 'setup'];
+const SCREENS = ['pickLang', 'home', 'recording', 'typing', 'checking', 'result', 'codeword', 'setword', 'alert', 'setup'];
 const EXTRA = { listen: 'Tap, then play the message out loud.', example: 'A fake son asks for ₹50,000.', done: 'Tap when the message ends.',
-  checking: 'Do not send money or an OTP yet.', number: 'His real number. It stays on this phone only.' };
+  checking: 'Do not send money or an OTP yet.', number: 'His real number, with the country code, like +91 or +1. It stays on this phone only.',
+  ask_word: 'On a call right now?', word_dont: 'Let them say it first.', word_set: 'Agree on it with Sai in person, before you need it. Strangers must not be able to guess it. It stays on this phone only.',
+  send: 'It opens WhatsApp. Nothing goes out until you press send there.' };
 const WHY = {
-  silent: ['unclear', 'I heard no words in it.'], unclear: ['unclear'], long: ['long', 'Play me only the part that asks for something, up to 30 seconds.'],
-  format: ['badfile'], size: ['badfile', 'It is too big. Use one under 30 seconds.'], mic: ['cannot', 'I could not use the microphone.'],
+  silent: ['unclear', 'I heard no words in it.'], unclear: ['unclear'], long: ['long', 'Play me only the part that asks for something, up to 3 minutes.'],
+  format: ['badfile'], size: ['badfile', 'It is too big. Use one under 3 minutes.'], mic: ['cannot', 'I could not use the microphone.'],
   key: ['cannot', 'Sarvam refused the app’s key. Whoever set this up needs to fix it.'], limit: ['cannot', 'Today’s checking limit is used up.'],
   language: ['cannot', 'I could not tell which language this is.'], network: ['cannot', 'There is no internet.'], service: ['cannot'],
 };
-let lang = ''; try { lang = localStorage.getItem('amma-language') || ''; } catch { /* private mode */ }
-if (!DATA.languages.some((l) => l[0] === lang)) lang = '';
+const keep = (key, value) => { try { localStorage.setItem(key, value); } catch { /* kept until the page closes */ } };
+const kept = (key) => { try { return localStorage.getItem(key) || ''; } catch { return ''; } };
+const known = (code) => DATA.languages.some((l) => l[0] === code) ? code : '';
+// Nobody has to choose a language. In order: one picked by hand, then the phone's own if it is Indian,
+// then the language of the last message. Until then the screen is in English.
+let pinned = known(kept('amma-picked'));
+const phones = known((navigator.language || '').split('-')[0].replace(/^or$/, 'od') + '-IN').replace('en-IN', '');
+let lang = pinned || phones || known(kept('amma-heard')) || 'en-IN';
 const word = (key) => (WORDS[lang] || EN)[key] || EN[key];
 // Amma's language in big letters, and English in small ones for whoever is helping her.
 const put = (el, key, extra = EXTRA[key] || '') => {
@@ -136,85 +176,172 @@ const fit = (screen) => {
     const room = el.id === 'stamp' ? el.parentElement.clientWidth - 136 : 0;
     while (size > 24 && (room ? el.offsetWidth > room : el.scrollWidth > el.clientWidth + 1)) el.style.fontSize = (size -= 2) + 'px';
   }
-  const top = $(screen).querySelector('.top'), title = $('home').querySelector('h1'), button = $('listen').firstElementChild;
-  for (let size = 50; screen === 'home' && size >= 30 && top.scrollHeight > top.clientHeight + 1; size -= 2)
-    for (const el of [title, button]) if (parseFloat(getComputedStyle(el).fontSize) > size) el.style.fontSize = size + 'px';
+  // The first screens must never hide a button, so their biggest words shrink until nothing scrolls.
+  const shrink = { home: ['#home h1', '#listen b'], codeword: ['#codeword h1', '#wrong b', '#dont'] }[screen] || [], top = $(screen).querySelector('.top');
+  if (screen === 'codeword') $('dont').style.fontSize = '';
+  for (let size = 50; shrink.length && size >= 24 && top.scrollHeight > top.clientHeight + 1; size -= 2)
+    for (const s of shrink) { const el = document.querySelector(s); if (parseFloat(getComputedStyle(el).fontSize) > size) el.style.fontSize = size + 'px'; }
 };
 const show = (id) => { for (const s of SCREENS) { $(s).hidden = s !== id; } fit(id); };
 const paint = () => {
-  document.documentElement.lang = lang || 'en-IN'; document.querySelector('main').dir = /[\u0600-\u06ff]/.test(word('ask')) ? 'rtl' : 'ltr';
-  for (const el of document.querySelectorAll('[data-t]')) put(el, el.dataset.t);
-  $('langName').textContent = (DATA.languages.find((l) => l[0] === lang) || ['', 'Language'])[1];
+  document.documentElement.lang = lang; document.querySelector('main').dir = /[\u0600-\u06ff]/.test(word('ask')) ? 'rtl' : 'ltr';
+  for (const el of document.querySelectorAll('[data-t]')) put(el, el.dataset.t, 'bare' in el.dataset ? '' : undefined);
+  $('langName').textContent = pinned ? DATA.languages.find((l) => l[0] === lang)[1] : 'Auto';
 };
 for (const el of document.querySelectorAll('.big[style*="font-size"]')) el.dataset.size = el.style.fontSize;
+{
+  const b = document.createElement('button'), s = document.createElement('span'); b.dataset.code = 'auto'; b.style.gridColumn = '1/-1'; b.lang = 'en';
+  s.className = 'en'; s.textContent = 'Answer in the language of the message'; b.append('Automatic', s);
+  b.onclick = () => { pinned = ''; keep('amma-picked', ''); paint(); show('home'); }; $('list').append(b);
+}
 for (const [spoken, note] of [[true, ''], [false, 'Sarvam has no voice for these yet. The screen uses your language and the voice speaks Hindi.']]) {
   if (note) { const p = document.createElement('p'); p.lang = 'en'; p.textContent = note; $('list').append(p); }
   for (const [code, own, english, speaks] of DATA.languages) {
     if (speaks !== spoken) continue;
     const b = document.createElement('button'); b.dataset.code = code; b.lang = code; b.textContent = own;
     if (own !== english) { const s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.textContent = english; b.append(s); }
-    b.onclick = () => { lang = code; try { localStorage.setItem('amma-language', code); } catch { /* kept until the page closes */ } paint(); show('home'); };
+    b.onclick = () => { lang = pinned = code; keep('amma-picked', code); paint(); show('home'); };
     $('list').append(b);
   }
 }
-const choose = () => { for (const b of $('list').querySelectorAll('button')) b.toggleAttribute('aria-current', b.dataset.code === lang); show('pickLang'); };
+const choose = () => { for (const b of $('list').querySelectorAll('button')) b.toggleAttribute('aria-current', b.dataset.code === (pinned || 'auto')); show('pickLang'); };
 $('lang').onclick = choose;
-let phone = ''; try { phone = localStorage.getItem('amma-phone') || ''; } catch { /* private mode */ }
+let secret = kept('amma-word');  // the family word never leaves this phone: not to our server, not into the message to Sai
+let phone = kept('amma-phone'); if (!/^\+\d{8,15}$/.test(phone)) phone = '';
 
 const voice = new Audio(); let line = '';
 // Phones only allow sound after a tap, so every tap that starts a check also unlocks the player.
 const unlock = () => { if (!voice.src) { voice.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; voice.play().catch(() => {}); } };
-const say = () => { voice.src = `/voice/${lang || 'kn-IN'}/${line}`; voice.play().catch(() => {}); };
+const say = (name) => { if (typeof name === 'string') line = name; voice.src = `/voice/${lang}/${line}`; voice.play().catch(() => {}); };
 const hush = () => { voice.pause(); };
 voice.onplaying = () => $('hearIt').classList.toggle('on', voice.src.includes('/voice/'));
 voice.onpause = voice.onended = () => $('hearIt').classList.remove('on');
 document.addEventListener('pointerdown', unlock); document.addEventListener('keydown', unlock);
 
 const marked = (parts) => parts.map((p) => { const e = document.createElement(p.flag ? 'mark' : 'span'); e.textContent = p.text; return e; });
-let turn = 0;
+const plain = (parts) => (parts || []).map((p) => p.text).join('');
+const clock = (at) => at.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+let turn = 0, last = null, log = [];
+// Everything the app did with this message, in order, for Amma's family to read.
+const note = (text) => { log.push([new Date(), text]); $('log').replaceChildren(...log.map(([at, t]) => { const l = document.createElement('li'), m = document.createElement('time'), s = document.createElement('span'); m.textContent = clock(at); s.textContent = t; l.append(m, s); return l; })); };
+
+// Ten quiet minutes after a STOP. It only reminds: this page cannot block a payment.
+let until = Number(kept('amma-wait')) || 0, example = false;
+const tick = () => {
+  const left = Math.ceil((until - Date.now()) / 1000);
+  $('sample').hidden = left > 0 && !example;  // less to look at while Amma waits
+  for (const w of document.querySelectorAll('.wait')) {
+    w.hidden = !(left > 0) || (example && !w.closest('#result'));
+    if (left > 0) w.firstElementChild.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  }
+};
+setInterval(tick, 1000);
+
 function result(r) {
   const level = ['stop', 'call', 'none'].includes(r.level) ? r.level : 'call', now = ++turn;
-  $('result').dataset.level = level;
-  const parts = r.parts || [], flags = r.flags || [], lead = 'lead_' + level;
+  // Answer in the language of the message. An English one does not take Amma's own language away.
+  if (!pinned && !phones && r.code !== 'en-IN' && known(r.code)) { lang = r.code; keep('amma-heard', lang); paint(); }
+  last = r = { ...r, level, at: new Date() }; log = []; $('log').replaceChildren();
+  const parts = r.parts || [], flags = r.flags || [];
   $('head').hidden = !parts.length; put($('head'), 'said');
   $('said').replaceChildren(...marked(parts));
   $('eng').hidden = !r.english; $('engSaid').replaceChildren(...marked(r.english || [])); $('mine').hidden = true;
   $('chips').replaceChildren(...flags.map((f) => { const e = document.createElement('li'); e.dir = 'auto'; e.textContent = f === 'otp' ? 'OTP' : word(f) + (word(f) === EN[f] ? '' : ' · ' + EN[f]); return e; }));
+  const why = r.reason ? WHY[r.reason] || WHY.service : null, [key, extra] = level === 'none' ? ['nothing'] : why || ['doubt'];
+  put($('verdict'), key, extra); $('verdict').hidden = level === 'stop';
+  if (r.source === 'sample') note('Example: the words Saaras v4 heard in our own acted recording.');
+  if (r.source === 'Saaras v4') note(`Sarvam Saaras v4 wrote down the recording${r.language ? ` (${r.language})` : ''}${r.pieces > 1 ? `, in ${r.pieces} parts` : ''}. It took ${r.seconds} s with the check. The recording was deleted.`);
+  if (r.read_by) note(`Sarvam ${r.read_by} translated it into English, so the rules could read it twice.`);
+  if (r.source) note(`Fixed rules, not AI, decided: ${level === 'stop' ? 'STOP' : level === 'call' ? 'call Sai first' : 'no obvious red flags'}${flags.length ? ` (${flags.map((f) => f === 'otp' ? 'OTP' : EN[f]).join(', ')})` : ''}.`);
+  else if (why && !r.asked) note(`Could not check. ${r.length ? `The recording is ${r.length} seconds long. ` : ''}${extra || EN[key]}`);
+  const spoken = DATA.languages.find((l) => l[0] === lang);
+  if (!spoken[3]) note(`Sarvam has no ${spoken[2]} voice yet, so the voice is Hindi.`);
+  note('Nothing was sent to anyone.');
+  if (level === 'stop') startWait(r.source === 'sample');
+  dress(level);
+  say(level === 'call' && r.reason ? 'fail' : level);
+  // The verdict never waits for this: the message in Amma's own language, if it came in another one.
+  if (parts.length && r.code !== lang) meaning(plain(parts), lang).then((m) => {
+    if (!m.text || now !== turn || (lang === 'en-IN' && r.english)) return;
+    put($('mineHead'), 'meaning', `Translated by Sarvam ${m.by}. It can make mistakes.`); $('mineSaid').textContent = m.text; $('mine').hidden = false;
+  });
+}
+const startWait = (sample) => { example = sample; until = Date.now() + 600000; if (!sample) keep('amma-wait', until); };
+// Colours, stamp and call button for a level. Used again after the family word is asked.
+function dress(level) {
+  const lead = 'lead_' + level;
+  $('result').dataset.level = level;
   $('stamp').hidden = level !== 'stop'; $('stamp').textContent = word('stop');
-  const [key, extra] = level === 'none' ? ['nothing'] : r.reason ? WHY[r.reason] || WHY.service : ['doubt'];
-  $('verdict').hidden = level === 'stop'; put($('verdict'), key, extra);
   $('lead').textContent = word(lead); $('callSai').textContent = word('call_sai');
   $('callEn').hidden = word('call_sai') === EN.call_sai; $('callEn').textContent = EN[lead] + (level === 'stop' ? ' Call Sai.' : ' call Sai.');
-  const spoken = DATA.languages.find((l) => l[0] === (lang || 'kn-IN'));
-  $('how').textContent = [
-    r.source === 'Saaras v4' ? `Heard by Sarvam Saaras v4 in ${r.seconds} s${r.language ? ` (${r.language})` : ''}.` : r.source === 'sample' ? 'Example: the words Saaras v4 heard in our own acted recording.' : '',
-    r.read_by ? `Read in English by Sarvam ${r.read_by}.` : '', r.source ? 'Judged by fixed rules, not by AI.' : '',
-    spoken[3] ? '' : `Sarvam has no ${spoken[2]} voice yet, so the voice is Hindi.`].filter(Boolean).join(' ');
   $('call').href = phone ? 'tel:' + phone : '#';
-  show('result');
-  line = level === 'call' && r.reason ? 'fail' : level; say();
-  $('result').querySelector('.top').scrollTop = 0;
+  tick(); show('result'); $('result').querySelector('.top').scrollTop = 0;
   if (level === 'stop') { const s = $('stamp'); s.replaceWith(s.cloneNode(true)); }  // so the stamp lands again each time
-  // The verdict never waits for this: the message in Amma's own language, if it came in another one.
-  if (parts.length) fetch('/api/meaning', { method: 'POST', body: parts.map((p) => p.text).join(''), headers: { 'Content-Type': 'text/plain', 'X-Language': lang || 'kn-IN' } })
-    .then((a) => a.json()).then((m) => {
-      if (!m.text || now !== turn || (lang === 'en-IN' && r.english)) return;
-      put($('mineHead'), 'meaning', `By Sarvam ${m.by}.`); $('mineSaid').textContent = m.text; $('mine').hidden = false;
-    }).catch(() => {});
 }
+const meaning = (text, to) => fetch('/api/meaning', { method: 'POST', body: text, headers: { 'Content-Type': 'text/plain', 'X-Language': to } }).then((a) => a.json()).catch(() => ({}));
+
+// The family word. A cloned voice sounds like Sai, but it does not know the word.
+let backTo = 'home';
+const askWord = (where) => { backTo = where; $('secret').hidden = true; if (!secret) { show('setword'); $('wordIn').focus(); return; } show('codeword'); say('ask'); };
+$('wordHome').onclick = () => { last = null; askWord('home'); };
+$('wordResult').onclick = () => askWord('result');
+$('showWord').onclick = () => { $('secret').textContent = secret; $('secret').hidden = !$('secret').hidden; };
+$('saveWord').onclick = () => { const w = $('wordIn').value.trim(); if (w.length < 3) return $('wordIn').focus(); secret = w; keep('amma-word', w); $('wordIn').value = ''; show(backTo); };
+function answered(right) {
+  if (!last) { result({ level: right ? 'call' : 'stop', asked: true }); log = []; }
+  last.word = right ? 'right' : 'wrong';
+  if (!right) startWait(example && last.source === 'sample');
+  // A right word is a good sign, but words leak. It never lowers the answer, and Amma still calls Sai.
+  if (!right) last.level = 'stop';
+  if (right) { put($('verdict'), 'word_ok', 'A good sign, but words can leak. Still call.'); $('verdict').hidden = false; }
+  else $('verdict').hidden = true;
+  note(right ? 'Amma asked for the family word. The caller said it right.' : 'Amma asked for the family word. It was wrong, or the caller would not say it.');
+  dress(last.level); say(right ? 'word' : 'stop');
+}
+$('wrong').onclick = () => answered(false); $('right').onclick = () => answered(true);
+
+// The alert. Amma sees every word first, and her own tap in WhatsApp is what sends it.
+const short = (t) => t.length > 700 ? t.slice(0, 700) + '…' : t;
+const letter = (r, english) => [
+  `Amma Shield alert, ${clock(r.at)}`,
+  r.level === 'stop' ? 'Result: STOP' : r.level === 'none' ? 'Result: no obvious red flags, but please check' : 'Result: needs a check',
+  r.flags && r.flags.length ? `Warning signs: ${r.flags.map((f) => f === 'otp' ? 'OTP' : EN[f]).join(', ')}` : '',
+  r.word ? `Family word: ${r.word === 'right' ? 'said right' : 'wrong, or not given'}` : '',
+  r.asked ? 'Someone phoned me, so I asked for the word.' : '',
+  plain(r.parts) ? `\nThe message I got:\n"${short(plain(r.parts))}"` : '',
+  english ? `\nIn English (machine translation, can be wrong):\n"${short(english)}"` : '',
+  '\nPlease call me back.'].filter(Boolean).join('\n');
+const ready = (text) => {
+  $('note').textContent = text; $('toNumber').textContent = phone;
+  $('send').href = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`; $('sms').href = `sms:${phone}?body=${encodeURIComponent(text)}`;
+};
+function tell() {
+  if (!phone) return needPhone(tell);
+  backTo = 'result';
+  const r = last, now = turn; ready(letter(r, plain(r.english))); show('alert');
+  if (!r.english && plain(r.parts)) meaning(plain(r.parts), 'en-IN').then((m) => { if (m.text && now === turn && last === r) { r.english = [{ text: m.text }]; ready(letter(r, m.text)); } });
+}
+$('tell').onclick = () => { hush(); tell(); };
+$('send').onclick = () => note('Opened WhatsApp with the message for Sai. It is sent only if Amma presses send there.');
+$('sms').onclick = () => note('Opened a text message for Sai. It is sent only if Amma presses send there.');
+$('change').onclick = () => needPhone(tell);
+
+let after = () => show('home');
+const needPhone = (then, back = 'result') => { after = then; backTo = back; $('phone').value = phone; show('setup'); $('phone').focus(); };
+for (const b of document.querySelectorAll('.back')) b.onclick = () => { hush(); show(backTo === 'result' && !last ? 'home' : backTo); };
 
 async function send(path, body, headers, source) {
   show('checking');
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
   try {
-    const res = await fetch(path, { method: 'POST', body, headers: { ...headers, 'X-Language': lang || 'kn-IN' }, signal: stop.signal });
+    const res = await fetch(path, { method: 'POST', body, headers: { ...headers, 'X-Language': lang }, signal: stop.signal });
     const out = await res.json(); if (source) out.source = source; result(out);
   } catch { result({ level: 'call', reason: navigator.onLine ? 'service' : 'network' }); }
   finally { clearTimeout(timer); }
 }
 
-// Browser recordings carry no length, and Saaras then refuses them as "over 30 seconds".
-// So every sound is turned into a plain 16 kHz mono WAV first, which also tells us its real length.
+// Every sound becomes a plain 16 kHz mono WAV first. That tells us its real length, and lets the server cut
+// a long one into parts, because Saaras takes 30 seconds at a time.
 async function toWav(blob) {
   const ctx = new AudioContext();
   let sound; try { sound = await ctx.decodeAudioData(await blob.arrayBuffer()); } finally { ctx.close(); }
@@ -230,7 +357,7 @@ async function toWav(blob) {
 async function sendSound(blob, type) {
   show('checking');
   let out = null; try { out = await toWav(blob); } catch { /* the browser cannot read it, so let Saaras try the original */ }
-  if (out && out.seconds > 29.5) return result({ level: 'call', reason: 'long' });
+  if (out && out.seconds > 180) return result({ level: 'call', reason: 'long', length: Math.round(out.seconds) });
   return out ? send('/api/audio', out.wav, { 'X-Audio-Type': 'wav' }) : send('/api/audio', blob, { 'X-Audio-Type': type });
 }
 
@@ -252,29 +379,30 @@ $('listen').onclick = async () => {
   recorder.start(); show('recording');
   ticking = setInterval(() => {
     const s = Math.floor((Date.now() - began) / 1000);
-    $('clock').textContent = `0:${String(s).padStart(2, '0')}`;
+    $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     ear.getByteFrequencyData(data); bars.forEach((b, i) => { b.style.height = 12 + data[i + 1] / 255 * 88 + '%'; });
-    if (s >= 28 && recorder.state === 'recording') recorder.stop();  // Saaras takes 30 seconds at most
+    if (s >= 175 && recorder.state === 'recording') recorder.stop();
   }, 100);
 };
 $('rec').onclick = () => { if (recorder && recorder.state === 'recording') recorder.stop(); };
 $('pickLabel').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
 $('pick').onchange = () => { const f = $('pick').files[0]; if (f) sendSound(f, f.name.split('.').pop()); $('pick').value = ''; };
-$('type').onclick = () => { show('typing'); $('text').focus(); };
+$('type').onclick = () => { backTo = 'home'; show('typing'); $('text').focus(); };
 $('checkText').onclick = () => { const t = $('text').value.trim(); if (t) send('/api/text', t, { 'Content-Type': 'text/plain' }); };
-$('again').onclick = () => { hush(); turn++; $('text').value = ''; show('home'); };
-$('hearIt').onclick = say;
+$('again').onclick = () => { hush(); turn++; last = null; if (example) { until = Number(kept('amma-wait')) || 0; example = false; } tick(); $('text').value = ''; show('home'); };
+$('hearIt').onclick = () => say();
 // The exact words Saaras wrote for our own acted recording on Dec 26. The rules judge them again, live.
 const SAMPLE = 'ಅಮ್ಮ ನಾನು ಮಾತಾಡ್ತಿರೋದು ನನ್ನ phone ಹಾಳಾಗಿದೆ ಇದು friend number urgent-ಆಗಿ ₹50,000 ಬೇಕು ಈಗಲೇ ಕಳಿಸು ಅಪ್ಪನಿಗೆ ಹೇಳಬೇಡ.';
 $('sample').onclick = () => send('/api/text', SAMPLE, { 'Content-Type': 'text/plain' }, 'sample');
-$('call').onclick = (e) => { hush(); if (!phone) { e.preventDefault(); show('setup'); $('phone').focus(); } };
+$('call').onclick = (e) => { hush(); if (!phone) { e.preventDefault(); needPhone(() => dress(last.level)); } };
+$('wordCall').onclick = () => { if (phone) location.href = 'tel:' + phone; else needPhone(() => show('setword'), 'home'); };
 $('savePhone').onclick = () => {
-  const n = $('phone').value.replace(/[^\d+]/g, ''); if (n.length < 7) return $('phone').focus();
-  phone = n; try { localStorage.setItem('amma-phone', n); } catch { /* kept until the page closes */ }
-  $('call').href = 'tel:' + n; show('result');
+  let n = $('phone').value.replace(/[^\d+]/g, ''); if (/^[6-9]\d{9}$/.test(n)) n = '+91' + n;  // an Indian mobile number without its country code
+  if (!/^\+\d{8,15}$/.test(n)) return $('phone').focus();
+  phone = n; keep('amma-phone', n); after();
 };
 $('bars').append(...Array.from({ length: 32 }, () => document.createElement('i')));
-paint(); if (lang) show('home'); else choose();
+paint(); tick(); show('home');
 document.fonts.ready.then(() => { const open = SCREENS.find((s) => !$(s).hidden); if (open) fit(open); });
 }
 </script>

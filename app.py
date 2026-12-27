@@ -10,6 +10,7 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -17,11 +18,12 @@ import hear
 import languages
 import speak
 import translate
-from check import check
+from check import check, join
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "web" / "index.html"
-MAX_AUDIO, MAX_TEXT = 6_000_000, 2_000
+MAX_AUDIO, MAX_TEXT = 6_000_000, 2_000  # about 3 minutes of sound
+MOST_PARTS = 9
 DAILY_LIMIT = int(os.getenv("DAILY_LIMIT", "300"))  # Sarvam calls per day, so a public link cannot drain the credits
 lock, used = threading.Lock(), {"day": "", "calls": 0}
 
@@ -79,19 +81,17 @@ def meaning(text, chosen):
         source = translate.language_of(text, chosen=chosen)
         if source == chosen or (source == "auto" and chosen == "hi-IN"):
             return {}
-        said, product = translate.translate(text, source, chosen)
+        said, product, _ = translate.translate(text, source, chosen)
         return {"text": said, "by": product}
     except translate.CannotTranslate as e:
         print(f"could not translate: {e}", file=sys.stderr)
         return {}
 
 
-def check_audio(data, suffix, chosen):
-    """Audio in, verdict out. The recording is deleted as soon as Saaras has answered."""
-    if suffix not in hear.AUDIO:
-        return {"level": "call", "reason": "format"}
+def listen(data, suffix, chosen):
+    """One part of a recording: what Saaras heard, and what the rules make of it."""
     if not take_call():
-        return {"level": "call", "reason": "limit"}
+        return {"problem": "daily limit"}
     fd, name = tempfile.mkstemp(suffix=suffix)
     try:
         with os.fdopen(fd, "wb") as f:
@@ -100,15 +100,36 @@ def check_audio(data, suffix, chosen):
         heard = hear.hear(Path(name), hear.load_key(), terms=hear.KEYTERMS if chosen == "kn-IN" else hear.ENGLISH_TERMS)
     except hear.CannotHear as e:
         print(f"could not hear: {e}", file=sys.stderr)
-        return {"level": "call", "reason": why(str(e))}
+        return {"problem": str(e)}
     finally:
         os.unlink(name)
-    sure = heard["language_probability"]
-    out = finish(check(heard["transcript"], heard["language"], chosen, take_call))
+    return {"heard": heard, "check": check(heard["transcript"], heard["language"], chosen, take_call)}
+
+
+def check_audio(data, suffix, chosen):
+    """Audio in, verdict out. The recording is deleted as soon as Saaras has answered."""
+    if suffix not in hear.AUDIO:
+        return {"level": "call", "reason": "format"}
+    start = time.monotonic()
+    pieces = hear.cut(data) if suffix == ".wav" else [data]
+    if len(pieces) > MOST_PARTS:
+        return {"level": "call", "reason": "long"}
+    with ThreadPoolExecutor(4) as pool:
+        done = list(pool.map(lambda piece: listen(piece, suffix, chosen), pieces))
+    good = [d for d in done if "heard" in d]
+    # A silent part is fine when others have words. Any other problem means part of the message was never checked.
+    problems = [d["problem"] for d in done if "problem" in d and "no words" not in d["problem"]]
+    if not good:
+        return {"level": "call", "reason": why((problems or ["no words"])[0])}
+    out = finish(join([d["check"] for d in good]))
+    if problems and out["level"] != "stop":
+        out.update(level="call", reason=why(problems[0]))
     # Unsure what was said and nothing found: that is "call family", not "no red flags".
-    if out["level"] == "none" and ((sure is not None and sure < 0.5) or len(hear.words(heard["transcript"])) < 3):
+    sure = [d["heard"]["language_probability"] for d in good if d["heard"]["language_probability"] is not None]
+    if out["level"] == "none" and ((sure and min(sure) < 0.5) or sum(len(hear.words(d["heard"]["transcript"])) for d in good) < 3):
         out.update(level="call", reason="unclear")
-    out.update(language=languages.LANGUAGES.get(languages.tidy(heard["language"]), ("", None))[1], seconds=heard["seconds"], source="Saaras v4")
+    spoken = list(dict.fromkeys(languages.LANGUAGES.get(languages.tidy(d["heard"]["language"]), ("", None))[1] for d in good))
+    out.update(language=" and ".join(x for x in spoken if x) or None, seconds=round(time.monotonic() - start, 1), pieces=len(pieces), source="Saaras v4")
     return out
 
 
@@ -127,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/":
             return self.reply(200, page(), "text/html; charset=utf-8")
-        voice = re.fullmatch(r"/voice/([a-z]{2,3}-IN)/(stop|call|fail|none)", self.path.split("?")[0])
+        voice = re.fullmatch(r"/voice/([a-z]{2,3}-IN)/(stop|call|fail|none|ask|word)", self.path.split("?")[0])
         if voice and voice[1] in languages.LANGUAGES:
             lang, line = speak.voice_for(voice[1]), voice[2]
             try:

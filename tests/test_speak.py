@@ -21,11 +21,13 @@ class Voice(unittest.TestCase):
 
     def test_every_line_ends_in_call_sai(self):
         said = words()
-        for (lang, _), line in speak.LINES.items():
+        for (lang, name), line in speak.LINES.items():
+            if name == "ask":  # this one tells her how to use the family word
+                continue
             self.assertTrue(line.rstrip(".।").lower().endswith(said[lang]["call_sai"].lower()) or "all Sai first." in line, line)
 
-    def test_every_voice_language_has_all_four_lines(self):
-        self.assertEqual(len(speak.LINES), 44)
+    def test_every_voice_language_has_all_six_lines(self):
+        self.assertEqual(len(speak.LINES), 66)
         self.assertEqual(set(speak.VOICES), set(SPOKEN))
 
     def test_languages_without_a_voice_use_hindi(self):

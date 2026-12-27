@@ -7,7 +7,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import translate
-from check import check
+from check import check, join
 from languages import LANGUAGES, SPOKEN, by_script, tidy, words
 
 SCRIPTS = json.loads((Path(__file__).resolve().parents[1] / "samples" / "languages.json").read_text(encoding="utf-8"))
@@ -15,7 +15,7 @@ SCAM, LUNCH = SCRIPTS["en-IN"]["scam"], SCRIPTS["en-IN"]["ordinary"]
 
 
 def says(english):
-    return mock.patch.object(translate, "translate", lambda text, source, target: (english, "Mayura"))
+    return mock.patch.object(translate, "translate", lambda text, source, target: (english, "Mayura", source if source != "auto" else "hi-IN"))
 
 
 def broken(*_):
@@ -80,6 +80,15 @@ class Check(unittest.TestCase):
         with mock.patch.object(translate, "ask", lambda call: mock.Mock(language_code=None)):
             self.assertEqual(check("amma dabbu pampu nannaki cheppaku")["level"], "call")
 
+    def test_the_app_knows_which_language_to_answer_in(self):
+        with says(SCAM):
+            for lang in SPOKEN:
+                for heard in (lang, None):  # from Saaras, or from the letters of a typed message
+                    if heard or lang not in ("en-IN", "mr-IN"):
+                        self.assertEqual(check(SCRIPTS[lang]["scam"], heard)["code"], lang)
+        parts = [{**check(t, c), "code": c} for t, c in ((SCAM, "en-IN"), (SCAM, "en-IN"), (SCRIPTS["kn-IN"]["scam"], "kn-IN"))]
+        self.assertEqual(join(parts)["code"], "kn-IN")
+
     def test_daily_limit_still_ends_in_call_family(self):
         out = check(SCRIPTS["te-IN"]["ordinary"], "te-IN", allow=lambda: False)
         self.assertEqual((out["level"], out["error"]), ("call", "daily limit"))
@@ -90,7 +99,7 @@ class Check(unittest.TestCase):
         class Text:
             def translate(self, **options):
                 asked.append((options["model"], options["source_language_code"]))
-                return mock.Mock(translated_text="hello")
+                return mock.Mock(translated_text="hello", source_language_code="mr-IN")
 
         with mock.patch.object(translate, "ask", lambda call: call(Text())):
             translate.translate("x", "te-IN", "en-IN")
