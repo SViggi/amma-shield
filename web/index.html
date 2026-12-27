@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amma Shield</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap">
+<style>
+:root{--paper:#BBD8EE;--ink:#14213D;--red:#B80F1F;--amber:#F2A900;--green:#17663A}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0C1428;color:var(--ink);font:500 20px/1.4 'Anek Kannada','Anek Devanagari','Noto Sans Kannada','Nirmala UI',sans-serif}
+main{height:100%;max-width:430px;margin:0 auto;background:var(--paper);display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.top{flex:1 1 0;overflow-y:auto;padding:24px 24px 20px;position:relative}
+.big{font-size:52px;line-height:1.32;margin:0;font-variation-settings:'wdth' 88,'wght' 800;text-wrap:balance}
+.en{display:block;font-size:18px;line-height:1.35;font-weight:500;font-variation-settings:normal}
+button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align:left;display:block;width:100%}
+:focus-visible{outline:4px solid #fff;outline-offset:-10px}
+.act{padding:26px 28px;background:var(--ink);color:#fff}
+.act.main{min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.act b{display:block;font-size:52px;line-height:1.22;font-variation-settings:'wdth' 85,'wght' 800;text-wrap:balance}
+.act.small{padding:14px 28px;min-height:76px;font-weight:700;font-size:23px;line-height:1.3}
+.act .lead{font-size:24px;line-height:1.35;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr}.two .act.small{font-size:20px;padding:14px 20px}
+.two>*+*{border-left:2px solid var(--paper)}
+#head{margin-top:20px;font-size:21px;font-weight:700}#said{margin:6px 0 0;font-size:27px;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+#said mark{background:none;color:var(--red);text-decoration:underline 5px var(--red);text-underline-offset:7px}
+#stamp{width:max-content;margin:8px auto 22px;padding:2px 34px 0;border:8px solid var(--red);border-radius:14px;color:var(--red);font-size:76px;line-height:1.32;font-variation-settings:'wdth' 90,'wght' 800;transform:rotate(-8deg);animation:slam .26s ease-out}
+@keyframes slam{from{transform:rotate(-3deg) scale(2.1);opacity:0}60%{transform:rotate(-10deg) scale(.95);opacity:1}}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+#chips li{background:var(--ink);color:#fff;border-radius:6px;padding:4px 12px;font-size:19px;font-weight:700}
+#verdict{font-size:38px;line-height:1.35;font-variation-settings:'wdth' 88,'wght' 800;text-wrap:balance}
+[data-level=stop] #call{background:var(--red)}[data-level=call] #call{background:var(--amber);color:var(--ink)}[data-level=none] #call{background:var(--green)}
+#how{margin:18px 0 0;font-size:16px;line-height:1.4}
+#bars{display:flex;align-items:center;gap:5px;height:90px;margin-top:40px}
+#bars i{flex:1;background:var(--ink);border-radius:3px;height:12%}
+textarea,input{width:100%;font:inherit;font-size:22px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;padding:12px 14px;margin-top:18px}
+textarea{height:240px;resize:none}
+#rec{background:var(--red)}
+@media (max-height:720px){.big{font-size:42px}.act.main{min-height:190px}.act b{font-size:42px}#said{font-size:23px}#stamp{font-size:56px;margin-bottom:16px}#verdict{font-size:32px}#result .act.main{min-height:0;padding:16px 28px}#result .act b{font-size:38px}.act .lead{font-size:20px}.act.small{min-height:66px;padding-block:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" style="display:contents">
+  <div class="top"><h1 class="big">ಹೆದರಿಸೋ ಸಂದೇಶ ಬಂತಾ?<span class="en">Got a scary message?</span></h1></div>
+  <button class="act main" id="listen"><b>ನನಗೆ ಕೇಳಿಸಿ</b><span class="en">Let me hear it. Tap, then play the message out loud.</span></button>
+  <div class="two" style="background:var(--ink)">
+    <label class="act small" tabindex="0" id="pickLabel">ಫೈಲ್ ಆರಿಸಿ<span class="en">Choose a voice file</span><input type="file" id="pick" accept="audio/*,.m4a,.ogg,.opus" hidden></label>
+    <button class="act small" id="type">ಮೆಸೇಜ್ ಹಾಕಿ<span class="en">Paste a message</span></button>
+  </div>
+</section>
+
+<section id="recording" hidden style="display:contents">
+  <div class="top"><h1 class="big">ಕೇಳ್ತಾ ಇದ್ದೀನಿ<span class="en">Listening</span></h1><div id="bars" aria-hidden="true"></div></div>
+  <button class="act main" id="rec"><b>ಮುಗೀತು <span id="clock">0:00</span></b><span class="en">Tap when the message ends</span></button>
+</section>
+
+<section id="typing" hidden style="display:contents">
+  <div class="top"><label class="big" for="text" style="font-size:36px">ಮೆಸೇಜ್ ಇಲ್ಲಿ ಹಾಕಿ<span class="en">Paste the message here</span></label><textarea id="text" maxlength="2000"></textarea></div>
+  <button class="act main" id="checkText" style="min-height:170px"><b>ಪರೀಕ್ಷಿಸಿ</b><span class="en">Check it</span></button>
+</section>
+
+<section id="checking" hidden style="display:contents">
+  <div class="top" role="status"><h1 class="big">ನೋಡ್ತಾ ಇದ್ದೀನಿ<span class="en">Checking. Do not send money or an OTP yet.</span></h1></div>
+</section>
+
+<section id="result" hidden style="display:contents">
+  <div class="top" aria-live="assertive">
+    <div id="stamp">ನಿಲ್ಲಿ</div>
+    <div id="verdict"></div>
+    <ul id="chips"></ul>
+    <div id="head"></div>
+    <p id="said"></p>
+    <p id="how" lang="en"></p>
+  </div>
+  <a class="act main" id="call" href="#"><span class="lead" id="lead"></span><b>ಸಾಯಿಗೆ ಫೋನ್ ಮಾಡಿ</b><span class="en" id="callEn"></span></a>
+  <button class="act small" id="again">ಇನ್ನೊಂದು ಮೆಸೇಜ್<span class="en">Check another message</span></button>
+</section>
+
+<section id="setup" hidden style="display:contents">
+  <div class="top"><label class="big" for="phone" style="font-size:36px">ಸಾಯಿಯ ನಂಬರ್<span class="en">Sai’s real number. It stays on this phone only.</span></label><input id="phone" type="tel" autocomplete="off" placeholder="+91"></div>
+  <button class="act main" id="savePhone" style="min-height:170px"><b>ಉಳಿಸಿ</b><span class="en">Save</span></button>
+</section>
+</main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const SCREENS = ['home', 'recording', 'typing', 'checking', 'result', 'setup'];
+const show = (id) => { for (const s of SCREENS) { $(s).hidden = s !== id; } };
+const SIGN = { otp: 'OTP', remote: 'ಫೋನ್ ಕಂಟ್ರೋಲ್ · Phone control', authority: 'ಪೊಲೀಸ್ ಹೆಸರು · Police name', money: 'ದುಡ್ಡು · Money',
+  hurry: 'ಆತುರ · Hurry', secrecy: 'ಗುಟ್ಟು · Secrecy', new_number: 'ಹೊಸ ನಂಬರ್ · New number' };
+const WHY = {
+  silent: ['ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ', 'I heard no words in it'], unclear: ['ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ', 'I could not hear it clearly'],
+  mic: ['ಮೈಕ್ ಸಿಗಲಿಲ್ಲ', 'I could not use the microphone'], format: ['ಈ ಫೈಲ್ ಓದಕ್ಕೆ ಆಗಲಿಲ್ಲ', 'I could not open this file'],
+  size: ['ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು', 'This file is too big. Use one under 30 seconds.'], limit: ['ಇವತ್ತಿನ ಮಿತಿ ಮುಗೀತು', 'Today’s checking limit is used up'],
+  network: ['ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ', 'No connection'], service: ['ಈಗ ಪರೀಕ್ಷಿಸಕ್ಕೆ ಆಗ್ತಿಲ್ಲ', 'I cannot check right now'],
+};
+const LEAD = {
+  stop: ['ದುಡ್ಡು ಕಳಿಸಬೇಡಿ. OTP ಹೇಳಬೇಡಿ.', 'Send no money, share no OTP. Call Sai on his real number.'],
+  call: ['ದುಡ್ಡು ಅಥವಾ OTP ಕೊಡಬೇಡಿ. ಮೊದಲು', 'Give no money or OTP. Call Sai first.'],
+  none: ['ದುಡ್ಡು ಅಥವಾ OTP ಕೇಳಿದ್ರೆ, ಮೊದಲು', 'If anyone asks for money or an OTP, call Sai first.'],
+};
+const two = (el, kn, en) => { el.textContent = kn; const s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.textContent = en; el.append(s); };
+let phone = ''; try { phone = localStorage.getItem('amma-phone') || ''; } catch { /* private mode */ }
+
+function result(r) {
+  const level = ['stop', 'call', 'none'].includes(r.level) ? r.level : 'call';
+  const box = $('result'); box.dataset.level = level;
+  const parts = r.parts || [];
+  $('head').hidden = !parts.length; two($('head'), 'ಸಂದೇಶದಲ್ಲಿ ಇದ್ದದ್ದು', r.source === 'typed' ? 'What the message says' : 'What I heard');
+  $('said').replaceChildren(...parts.map((p) => { const e = document.createElement(p.flag ? 'mark' : 'span'); e.textContent = p.text; return e; }));
+  $('chips').replaceChildren(...(r.flags || []).map((f) => { const e = document.createElement('li'); e.textContent = SIGN[f] || f; return e; }));
+  $('stamp').hidden = level !== 'stop';
+  const v = level === 'none' ? ['ಸ್ಪಷ್ಟ ಅಪಾಯದ ಗುರುತು ಕಾಣಲಿಲ್ಲ', 'No obvious red flags found'] : r.reason ? (WHY[r.reason] || WHY.service) : ['ಸ್ವಲ್ಪ ಅನುಮಾನ ಇದೆ', 'Something here needs a check'];
+  $('verdict').hidden = level === 'stop'; two($('verdict'), ...v);
+  $('lead').textContent = LEAD[level][0]; $('callEn').textContent = LEAD[level][1];
+  $('how').textContent = r.source === 'Saaras v4' ? `Heard by Sarvam Saaras v4 in ${r.seconds} s (${r.language || 'language unknown'}). Judged by fixed rules, not by AI.` : r.source ? 'Judged by fixed rules, not by AI.' : '';
+  $('call').href = phone ? 'tel:' + phone : '#';
+  show('result');
+  $('result').querySelector('.top').scrollTop = 0;
+  if (level === 'stop') { const s = $('stamp'); s.replaceWith(s.cloneNode(true)); }  // so the stamp lands again each time
+}
+
+async function send(path, body, headers) {
+  show('checking');
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try {
+    const res = await fetch(path, { method: 'POST', body, headers, signal: stop.signal });
+    result(await res.json());
+  } catch { result({ level: 'call', reason: navigator.onLine ? 'service' : 'network' }); }
+  finally { clearTimeout(timer); }
+}
+
+let recorder = null, ticking = null;
+$('listen').onclick = async () => {
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return result({ level: 'call', reason: 'mic' }); }
+  const chunks = [], began = Date.now();
+  const kind = ['audio/webm', 'audio/mp4', 'audio/ogg'].find((t) => MediaRecorder.isTypeSupported(t));
+  recorder = new MediaRecorder(stream, kind ? { mimeType: kind } : {});
+  const ctx = new AudioContext(), ear = ctx.createAnalyser(); ctx.createMediaStreamSource(stream).connect(ear); ear.fftSize = 128;
+  const data = new Uint8Array(ear.frequencyBinCount), bars = [...$('bars').children];
+  recorder.ondataavailable = (e) => chunks.push(e.data);
+  recorder.onstop = () => {
+    clearInterval(ticking); stream.getTracks().forEach((t) => t.stop()); ctx.close();
+    const type = (recorder.mimeType || 'audio/webm').split(';')[0].split('/')[1];
+    send('/api/audio', new Blob(chunks), { 'X-Audio-Type': type });
+  };
+  recorder.start(); show('recording');
+  ticking = setInterval(() => {
+    const s = Math.floor((Date.now() - began) / 1000);
+    $('clock').textContent = `0:${String(s).padStart(2, '0')}`;
+    ear.getByteFrequencyData(data); bars.forEach((b, i) => { b.style.height = 12 + data[i + 1] / 255 * 88 + '%'; });
+    if (s >= 28 && recorder.state === 'recording') recorder.stop();  // Saaras takes 30 seconds at most
+  }, 100);
+};
+$('rec').onclick = () => { if (recorder && recorder.state === 'recording') recorder.stop(); };
+$('pickLabel').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
+$('pick').onchange = () => { const f = $('pick').files[0]; if (f) send('/api/audio', f, { 'X-Audio-Type': f.name.split('.').pop() }); $('pick').value = ''; };
+$('type').onclick = () => { show('typing'); $('text').focus(); };
+$('checkText').onclick = () => { const t = $('text').value.trim(); if (t) send('/api/text', t, { 'Content-Type': 'text/plain' }); };
+$('again').onclick = () => { $('text').value = ''; show('home'); };
+$('call').onclick = (e) => { if (!phone) { e.preventDefault(); show('setup'); $('phone').focus(); } };
+$('savePhone').onclick = () => {
+  const n = $('phone').value.replace(/[^\d+]/g, ''); if (n.length < 7) return $('phone').focus();
+  phone = n; try { localStorage.setItem('amma-phone', n); } catch { /* kept until the page closes */ }
+  $('call').href = 'tel:' + n; show('result');
+};
+$('bars').append(...Array.from({ length: 32 }, () => document.createElement('i')));
+}
+</script>
+</body>
+</html>
