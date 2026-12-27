@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amma Shield</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Gujarati:wdth,wght@75..125,100..800&family=Anek+Gurmukhi:wdth,wght@75..125,100..800&family=Anek+Kannada:wdth,wght@75..125,100..800&family=Anek+Malayalam:wdth,wght@75..125,100..800&family=Anek+Odia:wdth,wght@75..125,100..800&family=Anek+Tamil:wdth,wght@75..125,100..800&family=Anek+Telugu:wdth,wght@75..125,100..800&family=Noto+Sans+Arabic:wght@500..800&family=Noto+Sans+Meetei+Mayek:wght@500..800&family=Noto+Sans+Ol+Chiki:wght@500..700&display=swap">
 <style>
 :root{--paper:#BBD8EE;--ink:#14213D;--red:#B80F1F;--amber:#F2A900;--green:#17663A}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#0C1428;color:var(--ink);font:500 20px/1.4 'Anek Kannada','Anek Devanagari','Noto Sans Kannada','Nirmala UI',sans-serif}
+body{background:#0C1428;color:var(--ink);font:500 20px/1.4 'Anek Kannada','Anek Devanagari','Anek Telugu','Anek Tamil','Anek Malayalam','Anek Bangla','Anek Gujarati','Anek Gurmukhi','Anek Odia','Noto Sans Arabic','Noto Sans Meetei Mayek','Noto Sans Ol Chiki','Nirmala UI',sans-serif}
 main{height:100%;max-width:430px;margin:0 auto;background:var(--paper);display:flex;flex-direction:column}
 [hidden]{display:none!important}
 .top{flex:1 1 0;overflow-y:auto;padding:24px 24px 20px;position:relative}
 .big{font-size:52px;line-height:1.32;margin:0;font-variation-settings:'wdth' 88,'wght' 800;text-wrap:balance}
 .en{display:block;font-size:18px;line-height:1.35;font-weight:500;font-variation-settings:normal}
-button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align:left;display:block;width:100%}
+button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align:start;display:block;width:100%}
 :focus-visible{outline:4px solid #fff;outline-offset:-10px}
 .act{padding:26px 28px;background:var(--ink);color:#fff}
 .act.main{min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:8px}
@@ -23,7 +23,7 @@ button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align
 .act.small{padding:14px 28px;min-height:76px;font-weight:700;font-size:23px;line-height:1.3}
 .act .lead{font-size:24px;line-height:1.35;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr}.two .act.small{font-size:20px;padding:14px 20px}
-.two>*+*{border-left:2px solid var(--paper)}
+.two>*+*{border-inline-start:2px solid var(--paper)}
 #head{margin-top:20px;font-size:21px;font-weight:700}#said{margin:6px 0 0;font-size:27px;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
 #said mark{background:none;color:var(--red);text-decoration:underline 5px var(--red);text-underline-offset:7px}
 #stamp{width:max-content;margin:8px auto 22px;padding:2px 34px 0;border:8px solid var(--red);border-radius:14px;color:var(--red);font-size:76px;line-height:1.32;font-variation-settings:'wdth' 90,'wght' 800;transform:rotate(-8deg);animation:slam .26s ease-out}
@@ -38,101 +38,200 @@ button,.act{font:inherit;border:0;cursor:pointer;text-decoration:none;text-align
 textarea,input{width:100%;font:inherit;font-size:22px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:8px;padding:12px 14px;margin-top:18px}
 textarea{height:240px;resize:none}
 #rec{background:var(--red)}
+.act b{overflow-wrap:break-word}.act b .en{margin-top:8px;text-wrap:pretty}
+#lang{display:flex;align-items:center;gap:10px;width:auto;margin:0;margin-inline-start:auto;margin-bottom:18px;background:none;color:var(--ink);font-size:21px;font-weight:700;padding:8px 0 8px 12px}
+#lang svg{flex:none}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:22px -24px 0;background:var(--paper)}
+#list button{background:var(--ink);color:#fff;font-size:27px;line-height:1.3;font-weight:700;min-height:84px;padding:12px 22px}
+#list button .en{font-size:15px;color:#BBD8EE}#list button[aria-current]{background:var(--green)}
+#list p{grid-column:1/-1;margin:0;padding:18px 24px 12px;font-size:17px;line-height:1.4}
+.also{margin-top:22px;border-top:3px solid var(--ink);padding-top:12px}.also h2{font-size:19px;line-height:1.35;font-weight:700;margin:0}.also p{margin:4px 0 0;font-size:22px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.also mark{background:none;color:var(--red);text-decoration:underline 4px var(--red);text-underline-offset:6px}
+#sample{background:none;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:12px 16px;font-size:22px;font-weight:700}
+#hearIt{position:absolute;inset-inline-end:20px;top:18px;width:64px;height:64px;border-radius:50%;background:var(--ink);padding:0;display:grid;place-items:center;z-index:1}#hearIt.on{background:var(--red)}
+#result .top{padding-top:28px}#verdict{padding-inline-end:76px}[data-level=stop] #stamp{margin-inline-start:4px}[dir=rtl] .en{text-align:right}
 @media (max-height:720px){.big{font-size:42px}.act.main{min-height:190px}.act b{font-size:42px}#said{font-size:23px}#stamp{font-size:56px;margin-bottom:16px}#verdict{font-size:32px}#result .act.main{min-height:0;padding:16px 28px}#result .act b{font-size:38px}.act .lead{font-size:20px}.act.small{min-height:66px;padding-block:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<section id="home" style="display:contents">
-  <div class="top"><h1 class="big">ಹೆದರಿಸೋ ಸಂದೇಶ ಬಂತಾ?<span class="en">Got a scary message?</span></h1></div>
-  <button class="act main" id="listen"><b>ನನಗೆ ಕೇಳಿಸಿ</b><span class="en">Let me hear it. Tap, then play the message out loud.</span></button>
+<section id="pickLang" hidden style="display:contents">
+  <div class="top" style="padding-bottom:0"><h1 class="big" style="font-size:36px" dir="auto">ಭಾಷೆ · भाषा · மொழி<span class="en" lang="en">Choose your language</span></h1><div id="list"></div></div>
+</section>
+
+<section id="home" hidden style="display:contents">
+  <div class="top" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px"><div><button id="lang"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.500"><circle cx="13" cy="13" r="11"/><path d="M2 13h22M13 2c7 7 7 15 0 22M13 2c-7 7-7 15 0 22"/></svg><span id="langName"></span></button><h1 class="big" data-t="ask"></h1></div>
+  <button id="sample" data-t="example"></button></div>
+  <button class="act main" id="listen"><b data-t="listen"></b></button>
   <div class="two" style="background:var(--ink)">
-    <label class="act small" tabindex="0" id="pickLabel">ಫೈಲ್ ಆರಿಸಿ<span class="en">Choose a voice file</span><input type="file" id="pick" accept="audio/*,.m4a,.ogg,.opus" hidden></label>
-    <button class="act small" id="type">ಮೆಸೇಜ್ ಹಾಕಿ<span class="en">Paste a message</span></button>
+    <label class="act small" tabindex="0" id="pickLabel"><span data-t="file"></span><input type="file" id="pick" accept="audio/*,.m4a,.ogg,.opus" hidden></label>
+    <button class="act small" id="type" data-t="paste"></button>
   </div>
 </section>
 
 <section id="recording" hidden style="display:contents">
-  <div class="top"><h1 class="big">ಕೇಳ್ತಾ ಇದ್ದೀನಿ<span class="en">Listening</span></h1><div id="bars" aria-hidden="true"></div></div>
-  <button class="act main" id="rec"><b>ಮುಗೀತು <span id="clock">0:00</span></b><span class="en">Tap when the message ends</span></button>
+  <div class="top"><h1 class="big" data-t="listening"></h1><div class="big" id="clock" style="margin-top:28px">0:00</div><div id="bars" aria-hidden="true"></div></div>
+  <button class="act main" id="rec"><b data-t="done"></b></button>
 </section>
 
 <section id="typing" hidden style="display:contents">
-  <div class="top"><label class="big" for="text" style="font-size:36px">ಮೆಸೇಜ್ ಇಲ್ಲಿ ಹಾಕಿ<span class="en">Paste the message here</span></label><textarea id="text" maxlength="2000"></textarea></div>
-  <button class="act main" id="checkText" style="min-height:170px"><b>ಪರೀಕ್ಷಿಸಿ</b><span class="en">Check it</span></button>
+  <div class="top"><label class="big" for="text" style="font-size:36px" data-t="paste_here"></label><textarea id="text" maxlength="2000" dir="auto"></textarea></div>
+  <button class="act main" id="checkText" style="min-height:170px"><b data-t="check"></b></button>
 </section>
 
 <section id="checking" hidden style="display:contents">
-  <div class="top" role="status"><h1 class="big">ನೋಡ್ತಾ ಇದ್ದೀನಿ<span class="en">Checking. Do not send money or an OTP yet.</span></h1></div>
+  <div class="top" role="status"><h1 class="big" data-t="checking"></h1></div>
 </section>
 
 <section id="result" hidden style="display:contents">
   <div class="top" aria-live="assertive">
-    <div id="stamp">ನಿಲ್ಲಿ</div>
+    <button id="hearIt" aria-label="Hear it again"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h5l7-6v20l-7-6H4z" fill="#fff"/><path d="M21 10.5c2.500 2.500 2.500 6.500 0 9"/><path d="M25 6.500c4.500 5 4.500 12 0 17"/></svg></button>
+    <div id="stamp" dir="auto"></div>
     <div id="verdict"></div>
     <ul id="chips"></ul>
     <div id="head"></div>
-    <p id="said"></p>
-    <p id="how" lang="en"></p>
+    <p id="said" dir="auto"></p>
+    <div class="also" id="mine" hidden><h2 id="mineHead"></h2><p id="mineSaid" dir="auto"></p></div>
+    <div class="also" id="eng" lang="en" dir="ltr" hidden><h2>In English</h2><p id="engSaid"></p></div>
+    <p id="how" lang="en" dir="ltr"></p>
   </div>
-  <a class="act main" id="call" href="#"><span class="lead" id="lead"></span><b>ಸಾಯಿಗೆ ಫೋನ್ ಮಾಡಿ</b><span class="en" id="callEn"></span></a>
-  <button class="act small" id="again">ಇನ್ನೊಂದು ಮೆಸೇಜ್<span class="en">Check another message</span></button>
+  <a class="act main" id="call" href="#"><span class="lead" id="lead" dir="auto"></span><b id="callSai"></b><span class="en" id="callEn" lang="en" dir="ltr"></span></a>
+  <button class="act small" id="again" data-t="again"></button>
 </section>
 
 <section id="setup" hidden style="display:contents">
-  <div class="top"><label class="big" for="phone" style="font-size:36px">ಸಾಯಿಯ ನಂಬರ್<span class="en">Sai’s real number. It stays on this phone only.</span></label><input id="phone" type="tel" autocomplete="off" placeholder="+91"></div>
-  <button class="act main" id="savePhone" style="min-height:170px"><b>ಉಳಿಸಿ</b><span class="en">Save</span></button>
+  <div class="top"><label class="big" for="phone" style="font-size:36px" data-t="number"></label><input id="phone" type="tel" autocomplete="off" placeholder="+91"></div>
+  <button class="act main" id="savePhone" style="min-height:170px"><b data-t="save"></b></button>
 </section>
 </main>
 
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const SCREENS = ['home', 'recording', 'typing', 'checking', 'result', 'setup'];
-const show = (id) => { for (const s of SCREENS) { $(s).hidden = s !== id; } };
-const SIGN = { otp: 'OTP', remote: 'ಫೋನ್ ಕಂಟ್ರೋಲ್ · Phone control', authority: 'ಪೊಲೀಸ್ ಹೆಸರು · Police name', money: 'ದುಡ್ಡು · Money',
-  hurry: 'ಆತುರ · Hurry', secrecy: 'ಗುಟ್ಟು · Secrecy', new_number: 'ಹೊಸ ನಂಬರ್ · New number' };
+const DATA = /*DATA*/null, WORDS = DATA.words, EN = WORDS['en-IN'];
+const SCREENS = ['pickLang', 'home', 'recording', 'typing', 'checking', 'result', 'setup'];
+const EXTRA = { listen: 'Tap, then play the message out loud.', example: 'A fake son asks for ₹50,000.', done: 'Tap when the message ends.',
+  checking: 'Do not send money or an OTP yet.', number: 'His real number. It stays on this phone only.' };
 const WHY = {
-  silent: ['ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ', 'I heard no words in it'], unclear: ['ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ', 'I could not hear it clearly'],
-  mic: ['ಮೈಕ್ ಸಿಗಲಿಲ್ಲ', 'I could not use the microphone'], format: ['ಈ ಫೈಲ್ ಓದಕ್ಕೆ ಆಗಲಿಲ್ಲ', 'I could not open this file'],
-  size: ['ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು', 'This file is too big. Use one under 30 seconds.'], limit: ['ಇವತ್ತಿನ ಮಿತಿ ಮುಗೀತು', 'Today’s checking limit is used up'],
-  network: ['ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ', 'No connection'], service: ['ಈಗ ಪರೀಕ್ಷಿಸಕ್ಕೆ ಆಗ್ತಿಲ್ಲ', 'I cannot check right now'],
+  silent: ['unclear', 'I heard no words in it.'], unclear: ['unclear'], long: ['long', 'Play me only the part that asks for something, up to 30 seconds.'],
+  format: ['badfile'], size: ['badfile', 'It is too big. Use one under 30 seconds.'], mic: ['cannot', 'I could not use the microphone.'],
+  key: ['cannot', 'Sarvam refused the app’s key. Whoever set this up needs to fix it.'], limit: ['cannot', 'Today’s checking limit is used up.'],
+  language: ['cannot', 'I could not tell which language this is.'], network: ['cannot', 'There is no internet.'], service: ['cannot'],
 };
-const LEAD = {
-  stop: ['ದುಡ್ಡು ಕಳಿಸಬೇಡಿ. OTP ಹೇಳಬೇಡಿ.', 'Send no money, share no OTP. Call Sai on his real number.'],
-  call: ['ದುಡ್ಡು ಅಥವಾ OTP ಕೊಡಬೇಡಿ. ಮೊದಲು', 'Give no money or OTP. Call Sai first.'],
-  none: ['ದುಡ್ಡು ಅಥವಾ OTP ಕೇಳಿದ್ರೆ, ಮೊದಲು', 'If anyone asks for money or an OTP, call Sai first.'],
+let lang = ''; try { lang = localStorage.getItem('amma-language') || ''; } catch { /* private mode */ }
+if (!DATA.languages.some((l) => l[0] === lang)) lang = '';
+const word = (key) => (WORDS[lang] || EN)[key] || EN[key];
+// Amma's language in big letters, and English in small ones for whoever is helping her.
+const put = (el, key, extra = EXTRA[key] || '') => {
+  const mine = word(key), small = mine === EN[key] ? extra : EN[key] + (extra ? (/[.?!]$/.test(EN[key]) ? ' ' : '. ') + extra : '');
+  const m = document.createElement('span'); m.textContent = mine; m.dir = 'auto'; el.replaceChildren(m);
+  if (small) { const s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.dir = 'ltr'; s.textContent = small; el.append(s); }
 };
-const two = (el, kn, en) => { el.textContent = kn; const s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.textContent = en; el.append(s); };
+// Some languages have very long words, so big text shrinks until it fits.
+const fit = (screen) => {
+  for (const el of $(screen).querySelectorAll('.big,.act b,#stamp,#verdict')) {
+    el.style.removeProperty('font-size'); if (el.dataset.size) el.style.fontSize = el.dataset.size;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const room = el.id === 'stamp' ? el.parentElement.clientWidth - 136 : 0;
+    while (size > 24 && (room ? el.offsetWidth > room : el.scrollWidth > el.clientWidth + 1)) el.style.fontSize = (size -= 2) + 'px';
+  }
+  const top = $(screen).querySelector('.top'), title = $('home').querySelector('h1'), button = $('listen').firstElementChild;
+  for (let size = 50; screen === 'home' && size >= 30 && top.scrollHeight > top.clientHeight + 1; size -= 2)
+    for (const el of [title, button]) if (parseFloat(getComputedStyle(el).fontSize) > size) el.style.fontSize = size + 'px';
+};
+const show = (id) => { for (const s of SCREENS) { $(s).hidden = s !== id; } fit(id); };
+const paint = () => {
+  document.documentElement.lang = lang || 'en-IN'; document.querySelector('main').dir = /[\u0600-\u06ff]/.test(word('ask')) ? 'rtl' : 'ltr';
+  for (const el of document.querySelectorAll('[data-t]')) put(el, el.dataset.t);
+  $('langName').textContent = (DATA.languages.find((l) => l[0] === lang) || ['', 'Language'])[1];
+};
+for (const el of document.querySelectorAll('.big[style*="font-size"]')) el.dataset.size = el.style.fontSize;
+for (const [spoken, note] of [[true, ''], [false, 'Sarvam has no voice for these yet. The screen uses your language and the voice speaks Hindi.']]) {
+  if (note) { const p = document.createElement('p'); p.lang = 'en'; p.textContent = note; $('list').append(p); }
+  for (const [code, own, english, speaks] of DATA.languages) {
+    if (speaks !== spoken) continue;
+    const b = document.createElement('button'); b.dataset.code = code; b.lang = code; b.textContent = own;
+    if (own !== english) { const s = document.createElement('span'); s.className = 'en'; s.lang = 'en'; s.textContent = english; b.append(s); }
+    b.onclick = () => { lang = code; try { localStorage.setItem('amma-language', code); } catch { /* kept until the page closes */ } paint(); show('home'); };
+    $('list').append(b);
+  }
+}
+const choose = () => { for (const b of $('list').querySelectorAll('button')) b.toggleAttribute('aria-current', b.dataset.code === lang); show('pickLang'); };
+$('lang').onclick = choose;
 let phone = ''; try { phone = localStorage.getItem('amma-phone') || ''; } catch { /* private mode */ }
 
+const voice = new Audio(); let line = '';
+// Phones only allow sound after a tap, so every tap that starts a check also unlocks the player.
+const unlock = () => { if (!voice.src) { voice.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; voice.play().catch(() => {}); } };
+const say = () => { voice.src = `/voice/${lang || 'kn-IN'}/${line}`; voice.play().catch(() => {}); };
+const hush = () => { voice.pause(); };
+voice.onplaying = () => $('hearIt').classList.toggle('on', voice.src.includes('/voice/'));
+voice.onpause = voice.onended = () => $('hearIt').classList.remove('on');
+document.addEventListener('pointerdown', unlock); document.addEventListener('keydown', unlock);
+
+const marked = (parts) => parts.map((p) => { const e = document.createElement(p.flag ? 'mark' : 'span'); e.textContent = p.text; return e; });
+let turn = 0;
 function result(r) {
-  const level = ['stop', 'call', 'none'].includes(r.level) ? r.level : 'call';
-  const box = $('result'); box.dataset.level = level;
-  const parts = r.parts || [];
-  $('head').hidden = !parts.length; two($('head'), 'ಸಂದೇಶದಲ್ಲಿ ಇದ್ದದ್ದು', r.source === 'typed' ? 'What the message says' : 'What I heard');
-  $('said').replaceChildren(...parts.map((p) => { const e = document.createElement(p.flag ? 'mark' : 'span'); e.textContent = p.text; return e; }));
-  $('chips').replaceChildren(...(r.flags || []).map((f) => { const e = document.createElement('li'); e.textContent = SIGN[f] || f; return e; }));
-  $('stamp').hidden = level !== 'stop';
-  const v = level === 'none' ? ['ಸ್ಪಷ್ಟ ಅಪಾಯದ ಗುರುತು ಕಾಣಲಿಲ್ಲ', 'No obvious red flags found'] : r.reason ? (WHY[r.reason] || WHY.service) : ['ಸ್ವಲ್ಪ ಅನುಮಾನ ಇದೆ', 'Something here needs a check'];
-  $('verdict').hidden = level === 'stop'; two($('verdict'), ...v);
-  $('lead').textContent = LEAD[level][0]; $('callEn').textContent = LEAD[level][1];
-  $('how').textContent = r.source === 'Saaras v4' ? `Heard by Sarvam Saaras v4 in ${r.seconds} s (${r.language || 'language unknown'}). Judged by fixed rules, not by AI.` : r.source ? 'Judged by fixed rules, not by AI.' : '';
+  const level = ['stop', 'call', 'none'].includes(r.level) ? r.level : 'call', now = ++turn;
+  $('result').dataset.level = level;
+  const parts = r.parts || [], flags = r.flags || [], lead = 'lead_' + level;
+  $('head').hidden = !parts.length; put($('head'), 'said');
+  $('said').replaceChildren(...marked(parts));
+  $('eng').hidden = !r.english; $('engSaid').replaceChildren(...marked(r.english || [])); $('mine').hidden = true;
+  $('chips').replaceChildren(...flags.map((f) => { const e = document.createElement('li'); e.dir = 'auto'; e.textContent = f === 'otp' ? 'OTP' : word(f) + (word(f) === EN[f] ? '' : ' · ' + EN[f]); return e; }));
+  $('stamp').hidden = level !== 'stop'; $('stamp').textContent = word('stop');
+  const [key, extra] = level === 'none' ? ['nothing'] : r.reason ? WHY[r.reason] || WHY.service : ['doubt'];
+  $('verdict').hidden = level === 'stop'; put($('verdict'), key, extra);
+  $('lead').textContent = word(lead); $('callSai').textContent = word('call_sai');
+  $('callEn').hidden = word('call_sai') === EN.call_sai; $('callEn').textContent = EN[lead] + (level === 'stop' ? ' Call Sai.' : ' call Sai.');
+  const spoken = DATA.languages.find((l) => l[0] === (lang || 'kn-IN'));
+  $('how').textContent = [
+    r.source === 'Saaras v4' ? `Heard by Sarvam Saaras v4 in ${r.seconds} s${r.language ? ` (${r.language})` : ''}.` : r.source === 'sample' ? 'Example: the words Saaras v4 heard in our own acted recording.' : '',
+    r.read_by ? `Read in English by Sarvam ${r.read_by}.` : '', r.source ? 'Judged by fixed rules, not by AI.' : '',
+    spoken[3] ? '' : `Sarvam has no ${spoken[2]} voice yet, so the voice is Hindi.`].filter(Boolean).join(' ');
   $('call').href = phone ? 'tel:' + phone : '#';
   show('result');
+  line = level === 'call' && r.reason ? 'fail' : level; say();
   $('result').querySelector('.top').scrollTop = 0;
   if (level === 'stop') { const s = $('stamp'); s.replaceWith(s.cloneNode(true)); }  // so the stamp lands again each time
+  // The verdict never waits for this: the message in Amma's own language, if it came in another one.
+  if (parts.length) fetch('/api/meaning', { method: 'POST', body: parts.map((p) => p.text).join(''), headers: { 'Content-Type': 'text/plain', 'X-Language': lang || 'kn-IN' } })
+    .then((a) => a.json()).then((m) => {
+      if (!m.text || now !== turn || (lang === 'en-IN' && r.english)) return;
+      put($('mineHead'), 'meaning', `By Sarvam ${m.by}.`); $('mineSaid').textContent = m.text; $('mine').hidden = false;
+    }).catch(() => {});
 }
 
-async function send(path, body, headers) {
+async function send(path, body, headers, source) {
   show('checking');
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
   try {
-    const res = await fetch(path, { method: 'POST', body, headers, signal: stop.signal });
-    result(await res.json());
+    const res = await fetch(path, { method: 'POST', body, headers: { ...headers, 'X-Language': lang || 'kn-IN' }, signal: stop.signal });
+    const out = await res.json(); if (source) out.source = source; result(out);
   } catch { result({ level: 'call', reason: navigator.onLine ? 'service' : 'network' }); }
   finally { clearTimeout(timer); }
+}
+
+// Browser recordings carry no length, and Saaras then refuses them as "over 30 seconds".
+// So every sound is turned into a plain 16 kHz mono WAV first, which also tells us its real length.
+async function toWav(blob) {
+  const ctx = new AudioContext();
+  let sound; try { sound = await ctx.decodeAudioData(await blob.arrayBuffer()); } finally { ctx.close(); }
+  const rate = 16000, room = new OfflineAudioContext(1, Math.max(1, Math.ceil(sound.duration * rate)), rate);
+  const from = room.createBufferSource(); from.buffer = sound; from.connect(room.destination); from.start();
+  const pcm = (await room.startRendering()).getChannelData(0);
+  const view = new DataView(new ArrayBuffer(44 + pcm.length * 2)), word = (at, t) => [...t].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  word(0, 'RIFF'); view.setUint32(4, 36 + pcm.length * 2, true); word(8, 'WAVEfmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); word(36, 'data'); view.setUint32(40, pcm.length * 2, true);
+  pcm.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+  return { wav: new Blob([view], { type: 'audio/wav' }), seconds: sound.duration };
+}
+async function sendSound(blob, type) {
+  show('checking');
+  let out = null; try { out = await toWav(blob); } catch { /* the browser cannot read it, so let Saaras try the original */ }
+  if (out && out.seconds > 29.5) return result({ level: 'call', reason: 'long' });
+  return out ? send('/api/audio', out.wav, { 'X-Audio-Type': 'wav' }) : send('/api/audio', blob, { 'X-Audio-Type': type });
 }
 
 let recorder = null, ticking = null;
@@ -148,7 +247,7 @@ $('listen').onclick = async () => {
   recorder.onstop = () => {
     clearInterval(ticking); stream.getTracks().forEach((t) => t.stop()); ctx.close();
     const type = (recorder.mimeType || 'audio/webm').split(';')[0].split('/')[1];
-    send('/api/audio', new Blob(chunks), { 'X-Audio-Type': type });
+    sendSound(new Blob(chunks, { type: recorder.mimeType }), type);
   };
   recorder.start(); show('recording');
   ticking = setInterval(() => {
@@ -160,17 +259,23 @@ $('listen').onclick = async () => {
 };
 $('rec').onclick = () => { if (recorder && recorder.state === 'recording') recorder.stop(); };
 $('pickLabel').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } };
-$('pick').onchange = () => { const f = $('pick').files[0]; if (f) send('/api/audio', f, { 'X-Audio-Type': f.name.split('.').pop() }); $('pick').value = ''; };
+$('pick').onchange = () => { const f = $('pick').files[0]; if (f) sendSound(f, f.name.split('.').pop()); $('pick').value = ''; };
 $('type').onclick = () => { show('typing'); $('text').focus(); };
 $('checkText').onclick = () => { const t = $('text').value.trim(); if (t) send('/api/text', t, { 'Content-Type': 'text/plain' }); };
-$('again').onclick = () => { $('text').value = ''; show('home'); };
-$('call').onclick = (e) => { if (!phone) { e.preventDefault(); show('setup'); $('phone').focus(); } };
+$('again').onclick = () => { hush(); turn++; $('text').value = ''; show('home'); };
+$('hearIt').onclick = say;
+// The exact words Saaras wrote for our own acted recording on Dec 26. The rules judge them again, live.
+const SAMPLE = 'ಅಮ್ಮ ನಾನು ಮಾತಾಡ್ತಿರೋದು ನನ್ನ phone ಹಾಳಾಗಿದೆ ಇದು friend number urgent-ಆಗಿ ₹50,000 ಬೇಕು ಈಗಲೇ ಕಳಿಸು ಅಪ್ಪನಿಗೆ ಹೇಳಬೇಡ.';
+$('sample').onclick = () => send('/api/text', SAMPLE, { 'Content-Type': 'text/plain' }, 'sample');
+$('call').onclick = (e) => { hush(); if (!phone) { e.preventDefault(); show('setup'); $('phone').focus(); } };
 $('savePhone').onclick = () => {
   const n = $('phone').value.replace(/[^\d+]/g, ''); if (n.length < 7) return $('phone').focus();
   phone = n; try { localStorage.setItem('amma-phone', n); } catch { /* kept until the page closes */ }
   $('call').href = 'tel:' + n; show('result');
 };
 $('bars').append(...Array.from({ length: 32 }, () => document.createElement('i')));
+paint(); if (lang) show('home'); else choose();
+document.fonts.ready.then(() => { const open = SCREENS.find((s) => !$(s).hidden); if (open) fit(open); });
 }
 </script>
 </body>

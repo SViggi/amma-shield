@@ -1,0 +1,16 @@
+# Live link on Render: New > Blueprint, pick this repo, then paste SARVAM_API_KEY when it asks.
+services:
+  - type: web
+    name: amma-shield
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DAILY_LIMIT
+        value: "300"

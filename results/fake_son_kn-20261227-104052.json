@@ -1,0 +1,12 @@
+{
+  "audio": "fake_son_kn.m4a",
+  "model": "saaras:v4",
+  "mode": "codemix",
+  "hints": true,
+  "transcript": "ಅಮ್ಮ ನಾನು ಮಾತಾಡ್ತಿರೋದು ನನ್ನ phone ಹಾಳಾಗಿದೆ ಇದು friend number urgent-ಆಗಿ ₹50,000 ಬೇಕು ಈಗಲೇ ಕಳಿಸು ಅಪ್ಪನಿಗೆ ಹೇಳಬೇಡ.",
+  "language": "kn-IN",
+  "language_probability": 1.0,
+  "seconds": 0.67,
+  "request_id": "20261227_f1ce6823-1b11-400b-b31c-90d4dc62d1e2",
+  "heard_at": "2026-12-27T17:40:52+00:00"
+}

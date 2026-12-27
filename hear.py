@@ -21,12 +21,15 @@ ROOT = Path(__file__).resolve().parent
 AUDIO = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".mp4": "audio/mp4", ".ogg": "audio/ogg",
          ".opus": "audio/ogg", ".aac": "audio/aac", ".flac": "audio/flac", ".webm": "audio/webm", ".amr": "audio/amr"}
 # Hints for Saaras, at most 50. They nudge it toward these words, so always test normal messages too.
-KEYTERMS = [
+ENGLISH_TERMS = [
     "OTP", "UPI", "PIN", "KYC", "Aadhaar", "Google Pay", "PhonePe", "Paytm", "AnyDesk", "TeamViewer",
     "CBI", "police", "customs", "parcel", "digital arrest", "bank account", "urgent",
+]
+KANNADA_TERMS = [
     "ಓಟಿಪಿ", "ಅರ್ಜೆಂಟ್", "ದುಡ್ಡು", "ಹಣ", "ರೂಪಾಯಿ", "ಸಾವಿರ", "ಲಕ್ಷ", "ಕಳಿಸಿ", "ಯಾರಿಗೂ ಹೇಳಬೇಡಿ",
     "ಪೊಲೀಸ್", "ಬ್ಯಾಂಕ್", "ಖಾತೆ", "ಆಸ್ಪತ್ರೆ", "ಅಪಘಾತ", "ಹೊಸ ನಂಬರ್", "ಫ್ರೆಂಡ್ ನಂಬರ್",
 ]
+KEYTERMS = ENGLISH_TERMS + KANNADA_TERMS
 
 
 class CannotHear(Exception):
@@ -47,7 +50,7 @@ def load_key():
     return key
 
 
-def hear(audio, key, hints=True):
+def hear(audio, key, hints=True, terms=KEYTERMS):
     """One real Saaras v4 call. The endpoint takes up to 30 seconds of audio."""
     from sarvamai import SarvamAI
     from sarvamai.core.api_error import ApiError
@@ -57,7 +60,7 @@ def hear(audio, key, hints=True):
     if not mime:
         raise CannotHear(f"{audio.name} is not a sound file I can send. Use: {' '.join(AUDIO)}")
     client = SarvamAI(api_subscription_key=key)
-    options = {"keyterms": KEYTERMS} if hints else {}
+    options = {"keyterms": terms} if hints else {}
     start = time.monotonic()
     try:
         with audio.open("rb") as f:

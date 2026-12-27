@@ -29,6 +29,20 @@ CASES = [
     ("call", "Can you send me 500 rupees"),
     ("none", "I had lunch, call you in the evening"),
     ("none", "Happy birthday Amma! Reaching home on Sunday."),
+    ("stop", "Your account will be closed today. Click on this link to update your KYC immediately."),
+    ("stop", "Your son has been arrested. Send two lakh rupees immediately or he will go to jail."),
+    # English the way a translator might write it, since other languages are judged on their translation
+    ("stop", "Mother, I am speaking. My phone has gone bad, this is my friend's number. I need fifty thousand rupees urgently, send it immediately. Do not tell father."),
+    ("stop", "Mummy, I am talking. My phone got damaged; this is the number of a friend. Urgent fifty thousand rupees are needed, send now itself. Don't tell your father."),
+    ("stop", "Ma, I'm saying. My phone is not working, this is a friend's number. I want fifty thousand rupees, send it quickly. Don't say this to dad."),
+    ("stop", "Please provide the one-time password you received."),
+    ("none", "Mother, did you eat? My class is over now. I'll call in the evening. Tell Dad too."),
+    ("none", "Send me the photo now"),
+    ("none", "The new phone is very nice, thank you."),
+    ("none", "I sent the money yesterday, all done."),
+    # Harmless, but one sign is enough for "call Sai". These are false alarms and we count them as such.
+    ("call", "I am near the police station, coming home now."),
+    ("call", "Don't tell anyone, it's a surprise party for Appa."),
     # Hindi
     ("stop", "माँ मेरा phone खराब हो गया, यह दोस्त का नंबर है। तुरंत पचास हज़ार भेज दो, पापा को मत बताना।"),
     ("stop", "हम पुलिस से बोल रहे हैं, तुरंत पैसे भेजो"),
